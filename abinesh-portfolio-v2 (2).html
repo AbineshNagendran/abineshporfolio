@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abinesh N — Full Stack Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#05070a; --surface:#0a0e14; --card:#0f1520; --border:#1a2235;
+  --border-b:#243047; --accent:#38bdf8; --accent2:#f472b6; --accent3:#a78bfa;
+  --green:#34d399; --yellow:#fbbf24;
+  --text:#cbd5e1; --dim:#475569; --bright:#f1f5f9;
+  --glow:0 0 28px rgba(56,189,248,.18);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");pointer-events:none;z-index:300;opacity:.5;}
+
+/* CURSOR */
+#cur,#cur-ring{position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
+#cur{width:10px;height:10px;background:var(--accent);border-radius:50%;mix-blend-mode:screen;}
+#cur-ring{width:32px;height:32px;border:1px solid rgba(56,189,248,.35);border-radius:50%;z-index:9998;transition:left .1s ease-out,top .1s ease-out;}
+body{cursor:none;}
+@media(pointer:coarse){body{cursor:auto;}#cur,#cur-ring{display:none;}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1rem 4%;background:rgba(5,7,10,.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.1em;color:var(--accent);}
+.nav-links{display:flex;gap:0;list-style:none;}
+.nav-links a{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);text-decoration:none;padding:.5rem .9rem;transition:color .2s;}
+.nav-links a:hover{color:var(--accent);}
+.nav-badge{font-family:'DM Mono',monospace;font-size:.62rem;padding:.28rem .8rem;border:1px solid rgba(56,189,248,.3);color:var(--accent);border-radius:100px;display:flex;align-items:center;gap:.4rem;white-space:nowrap;}
+.ndot{width:5px;height:5px;background:var(--accent);border-radius:50%;animation:blink 2s infinite;}
+.ham{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:none;padding:.3rem;}
+
+/* MOBILE NAV */
+@media(max-width:768px){
+  .nav-links{display:none;position:fixed;top:56px;left:0;right:0;background:var(--surface);flex-direction:column;border-bottom:1px solid var(--border);padding:.5rem 0;}
+  .nav-links.open{display:flex;}
+  .nav-links a{padding:.9rem 1.5rem;border-bottom:1px solid var(--border);}
+  .ham{display:block;}
+  .nav-badge{display:none;}
+}
+
+/* HERO */
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:7rem 4% 4rem;gap:3rem;position:relative;overflow:hidden;}
+#hero::before{content:'';position:absolute;width:650px;height:650px;background:conic-gradient(from 0deg,rgba(56,189,248,.07),rgba(167,139,250,.05),rgba(56,189,248,.07));border-radius:50%;top:50%;left:65%;transform:translate(-50%,-50%);animation:spin 22s linear infinite;pointer-events:none;}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg);}}
+
+.hero-left{position:relative;z-index:1;}
+.eyebrow{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:1.1rem;display:flex;align-items:center;gap:.7rem;}
+.eyebrow::before{content:'';width:28px;height:1px;background:var(--accent);}
+h1.hname{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.2rem,8vw,6.5rem);line-height:.92;letter-spacing:.02em;color:var(--bright);margin-bottom:.5rem;animation:up .7s ease both;}
+h1.hname .ac{color:var(--accent);}
+.hrole{font-family:'DM Mono',monospace;font-size:.82rem;color:var(--dim);margin-bottom:1.6rem;animation:up .7s .1s ease both;}
+.hrole span{color:var(--accent2);}
+.hsum{font-size:.86rem;line-height:1.9;color:var(--dim);max-width:460px;margin-bottom:2.2rem;animation:up .7s .2s ease both;}
+.hbtns{display:flex;gap:.8rem;flex-wrap:wrap;animation:up .7s .3s ease both;}
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.68rem 1.5rem;font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border-radius:3px;transition:all .25s;cursor:none;border:none;white-space:nowrap;}
+.btn-p{background:var(--accent);color:#000;font-weight:500;box-shadow:var(--glow);}
+.btn-p:hover{background:#7dd3fc;transform:translateY(-2px);}
+.btn-g{border:1px solid var(--border-b);color:var(--text);}
+.btn-g:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
+.btn-pink{background:var(--accent2);color:#000;font-weight:500;}
+.btn-pink:hover{background:#f9a8d4;transform:translateY(-2px);}
+@media(pointer:coarse){.btn{cursor:pointer;}}
+
+/* TERMINAL */
+.hero-right{position:relative;z-index:1;animation:up .8s .15s ease both;}
+.terminal{background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6),var(--glow);}
+.tbar{background:var(--surface);padding:.7rem 1.1rem;display:flex;align-items:center;gap:.45rem;border-bottom:1px solid var(--border);}
+.td{width:10px;height:10px;border-radius:50%;}
+.td.r{background:#ff5f57;} .td.y{background:#febc2e;} .td.g{background:#28c840;}
+.ttitle{margin-left:auto;font-family:'DM Mono',monospace;font-size:.62rem;color:var(--dim);}
+.tbody{padding:1.4rem 1.5rem;font-family:'DM Mono',monospace;font-size:.76rem;line-height:2;}
+.tc{color:var(--dim);font-style:italic;} .tk{color:var(--accent3);} .tv{color:var(--accent);} .ts{color:var(--accent2);} .tb{color:var(--dim);}
+.tcur{display:inline-block;width:8px;height:1em;background:var(--accent);animation:blink 1s steps(1) infinite;vertical-align:middle;}
+
+@media(max-width:900px){#hero{grid-template-columns:1fr;}.hero-right{display:none;}}
+@media(max-width:600px){#hero{padding:7rem 5% 3rem;}}
+
+/* STATS */
+.stats-bar{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:flex;overflow-x:auto;}
+.sitem{flex:1;min-width:140px;padding:1.8rem 1rem;text-align:center;border-right:1px solid var(--border);}
+.sitem:last-child{border-right:none;}
+.snum{font-family:'Bebas Neue',sans-serif;font-size:2.6rem;color:var(--accent);line-height:1;}
+.slabel{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:.25rem;}
+
+/* SECTION */
+.section{padding:4.5rem 4%;max-width:1200px;margin:0 auto;}
+.sh{display:flex;align-items:center;gap:1rem;margin-bottom:2.5rem;}
+.sn{font-family:'DM Mono',monospace;font-size:.68rem;color:var(--accent2);letter-spacing:.1em;}
+.st{font-family:'Bebas Neue',sans-serif;font-size:2.1rem;letter-spacing:.05em;color:var(--bright);}
+.sl{flex:1;height:1px;background:linear-gradient(90deg,var(--border-b),transparent);}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);}
+.sk-card{background:var(--card);padding:1.75rem;transition:background .3s;position:relative;overflow:hidden;}
+.sk-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent3));transform:scaleX(0);transform-origin:left;transition:transform .35s;}
+.sk-card:hover{background:#111c2b;} .sk-card:hover::after{transform:scaleX(1);}
+.sk-l{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:.8rem;}
+.sk-t{font-family:'Bebas Neue',sans-serif;font-size:1.35rem;letter-spacing:.04em;color:var(--bright);margin-bottom:.9rem;}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;}
+.tag{font-family:'DM Mono',monospace;font-size:.6rem;padding:.25rem .65rem;border:1px solid var(--border-b);color:var(--dim);border-radius:2px;transition:all .2s;}
+.sk-card:hover .tag{border-color:rgba(56,189,248,.2);color:var(--text);}
+
+/* EXPERIENCE */
+.exp-list{display:flex;flex-direction:column;gap:0;border:1px solid var(--border);}
+.exp-card{background:var(--card);padding:2rem;border-bottom:1px solid var(--border);display:grid;grid-template-columns:3px 1fr;gap:1.5rem;transition:background .3s;}
+.exp-card:last-child{border-bottom:none;} .exp-card:hover{background:#111c2b;}
+.exp-bar{width:3px;background:var(--border-b);border-radius:2px;position:relative;}
+.exp-bar::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,var(--accent),var(--accent3));border-radius:2px;transform:scaleY(0);transform-origin:top;transition:transform .4s;}
+.exp-card:hover .exp-bar::before{transform:scaleY(1);}
+.exp-h{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.4rem;flex-wrap:wrap;gap:.4rem;}
+.exp-co{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:.04em;color:var(--bright);}
+.exp-dt{font-family:'DM Mono',monospace;font-size:.62rem;color:var(--accent2);}
+.exp-role{font-family:'DM Mono',monospace;font-size:.67rem;color:var(--accent);margin-bottom:.9rem;}
+.exp-pts{list-style:none;display:flex;flex-direction:column;gap:.5rem;}
+.exp-pts li{font-size:.82rem;color:var(--dim);line-height:1.7;padding-left:1rem;position:relative;}
+.exp-pts li::before{content:'▸';position:absolute;left:0;color:var(--accent3);font-size:.68rem;top:3px;}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);}
+@media(max-width:600px){.proj-grid{grid-template-columns:1fr;}}
+.pj{background:var(--card);padding:2rem;transition:background .3s;position:relative;overflow:hidden;}
+.pj::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.pj:hover{background:#111c2b;} .pj:hover::before{transform:scaleX(1);}
+.pj-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.9rem;}
+.pj-name{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.04em;color:var(--bright);}
+.pj-arrow{color:var(--dim);transition:color .2s,transform .2s;}
+.pj:hover .pj-arrow{color:var(--accent);transform:translate(3px,-3px);}
+.pj-desc{font-size:.82rem;color:var(--dim);line-height:1.75;margin-bottom:1rem;}
+.pj-hi{list-style:none;display:flex;flex-direction:column;gap:.35rem;margin-bottom:1rem;}
+.pj-hi li{font-family:'DM Mono',monospace;font-size:.65rem;color:var(--dim);padding-left:1rem;position:relative;}
+.pj-hi li::before{content:'//';position:absolute;left:0;color:var(--accent3);}
+
+/* EDUCATION */
+.edu-card{background:var(--card);border:1px solid var(--border);padding:2.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem;position:relative;overflow:hidden;}
+.edu-card::after{content:'"8.0"';font-family:'Bebas Neue',sans-serif;font-size:9rem;line-height:1;color:rgba(56,189,248,.04);position:absolute;right:-1rem;top:50%;transform:translateY(-50%);pointer-events:none;}
+.edu-deg{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:.03em;color:var(--bright);margin-bottom:.5rem;}
+.edu-sch{font-size:.84rem;color:var(--dim);margin-bottom:.3rem;}
+.edu-mt{font-family:'DM Mono',monospace;font-size:.62rem;color:var(--dim);}
+.edu-cgpa{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;color:var(--accent);line-height:1;}
+.edu-clbl{font-family:'DM Mono',monospace;font-size:.62rem;color:var(--dim);letter-spacing:.1em;text-align:right;margin-top:.2rem;}
+
+/* ===================== CONTACT SECTIONS ===================== */
+.contact-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);}
+@media(max-width:800px){.contact-wrapper{grid-template-columns:1fr;}}
+
+.contact-pane{background:var(--card);padding:2.5rem 2rem;position:relative;overflow:hidden;}
+.contact-pane::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:400px;height:300px;border-radius:50%;pointer-events:none;}
+.cp-recruiter::before{background:radial-gradient(ellipse,rgba(56,189,248,.06),transparent 70%);}
+.cp-friends::before{background:radial-gradient(ellipse,rgba(244,114,182,.06),transparent 70%);}
+
+.cp-badge{display:inline-flex;align-items:center;gap:.5rem;font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;padding:.3rem .8rem;border-radius:100px;margin-bottom:1.2rem;}
+.cp-badge.blue{border:1px solid rgba(56,189,248,.3);color:var(--accent);}
+.cp-badge.pink{border:1px solid rgba(244,114,182,.3);color:var(--accent2);}
+.cp-badge .dot{width:5px;height:5px;border-radius:50%;animation:blink 2s infinite;}
+.cp-badge.blue .dot{background:var(--accent);}
+.cp-badge.pink .dot{background:var(--accent2);}
+
+.cp-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:.04em;color:var(--bright);margin-bottom:.5rem;line-height:1.1;}
+.cp-sub{font-size:.82rem;color:var(--dim);line-height:1.7;margin-bottom:1.8rem;}
+
+/* FORM */
+.cform{display:flex;flex-direction:column;gap:.9rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;}
+@media(max-width:500px){.form-row{grid-template-columns:1fr;}}
+.fgroup{display:flex;flex-direction:column;gap:.4rem;}
+.fgroup label{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);}
+.fgroup input,.fgroup textarea,.fgroup select{background:var(--surface);border:1px solid var(--border-b);color:var(--text);font-family:'DM Sans',sans-serif;font-size:.84rem;padding:.7rem .9rem;border-radius:3px;outline:none;transition:border-color .2s,box-shadow .2s;width:100%;resize:none;}
+.fgroup input:focus,.fgroup textarea:focus,.fgroup select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(56,189,248,.1);}
+.cp-friends .fgroup input:focus,.cp-friends .fgroup textarea:focus{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(244,114,182,.1);}
+.fgroup select option{background:var(--surface);}
+.fgroup textarea{min-height:110px;}
+
+/* RESUME VIEWER */
+.resume-quick{background:var(--surface);border:1px solid var(--border-b);border-radius:4px;padding:1.1rem;margin-top:1rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem;}
+.rq-left{display:flex;align-items:center;gap:.8rem;}
+.rq-icon{width:36px;height:36px;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.2);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:1rem;}
+.rq-name{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--text);}
+.rq-meta{font-family:'DM Mono',monospace;font-size:.6rem;color:var(--dim);}
+.rq-btns{display:flex;gap:.5rem;}
+
+/* MODAL - Resume Viewer */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:1000;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .25s;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal-box{background:var(--card);border:1px solid var(--border-b);border-radius:8px;width:100%;max-width:800px;max-height:90vh;overflow:hidden;display:flex;flex-direction:column;transform:scale(.96);transition:transform .25s;}
+.modal-overlay.open .modal-box{transform:scale(1);}
+.modal-bar{background:var(--surface);padding:.8rem 1.2rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);}
+.modal-title{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--accent);}
+.modal-close{background:none;border:none;color:var(--dim);font-size:1.3rem;cursor:pointer;line-height:1;padding:.2rem .4rem;border-radius:3px;transition:color .2s;}
+.modal-close:hover{color:var(--bright);}
+.modal-body{overflow-y:auto;padding:2rem;}
+.resume-render{font-family:'DM Mono',monospace;font-size:.75rem;line-height:1.85;color:var(--text);}
+.r-name{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.08em;color:var(--accent);margin-bottom:.3rem;}
+.r-contact{color:var(--dim);font-size:.68rem;margin-bottom:.2rem;}
+.r-links a{color:var(--accent);text-decoration:none;margin-right:1rem;}
+.r-links a:hover{text-decoration:underline;}
+.r-divider{border:none;border-top:1px solid var(--border-b);margin:1.1rem 0;}
+.r-section-title{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.1em;color:var(--accent2);margin-bottom:.6rem;}
+.r-entry{margin-bottom:.9rem;}
+.r-entry-h{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3rem;margin-bottom:.2rem;}
+.r-co{font-weight:500;color:var(--bright);font-size:.78rem;}
+.r-date{font-size:.65rem;color:var(--dim);}
+.r-role{color:var(--accent);font-size:.7rem;margin-bottom:.3rem;}
+.r-ul{list-style:none;padding:0;}
+.r-ul li{padding-left:1rem;position:relative;color:var(--dim);font-size:.72rem;margin-bottom:.25rem;}
+.r-ul li::before{content:'•';position:absolute;left:0;color:var(--accent3);}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;right:2rem;background:var(--card);border:1px solid var(--border-b);padding:1rem 1.4rem;border-radius:6px;font-family:'DM Mono',monospace;font-size:.72rem;color:var(--bright);z-index:500;transform:translateY(80px);opacity:0;transition:all .3s;display:flex;align-items:center;gap:.7rem;}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast-icon{font-size:1rem;}
+
+/* FOOTER */
+footer{padding:1.5rem 4%;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;font-family:'DM Mono',monospace;font-size:.6rem;color:var(--dim);}
+
+/* ANIMATIONS */
+@keyframes up{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease;}
+.reveal.visible{opacity:1;transform:none;}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- RESUME MODAL -->
+<div class="modal-overlay" id="resumeModal">
+  <div class="modal-box">
+    <div class="modal-bar">
+      <span class="modal-title">📄 Abinesh_N_Resume.pdf</span>
+      <div style="display:flex;gap:.5rem;align-items:center;">
+        <a href="mailto:abineshnvav@gmail.com?subject=Resume%20Request&body=Hi%20Abinesh,%20I'd%20like%20to%20discuss%20an%20opportunity." class="btn btn-p" style="font-size:.6rem;padding:.4rem .9rem;">Download ↓</a>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="resume-render">
+        <div class="r-name">ABINESH N</div>
+        <div class="r-contact">Chennai, Tamil Nadu &nbsp;|&nbsp; abineshnvav@gmail.com &nbsp;|&nbsp; +91 9345784490</div>
+        <div class="r-links">
+          <a href="https://linkedin.com/in/abinesh-nagendran-294896243" target="_blank">LinkedIn</a>
+          <a href="https://github.com/Abineshnagendran" target="_blank">GitHub</a>
+        </div>
+        <div style="font-family:'DM Mono',monospace;font-size:.7rem;color:var(--accent);margin-top:.3rem;">Python Full Stack Developer | Django | React.js | REST API</div>
+
+        <hr class="r-divider">
+        <div class="r-section-title">Professional Summary</div>
+        <div style="font-size:.72rem;color:var(--dim);line-height:1.8;">Dedicated Python Full Stack Developer with hands-on experience in Django, DRF, React.js, and RESTful API development. Completed 3 internships covering backend development, frontend engineering, and full stack delivery. Proficient in building scalable SPAs, implementing JWT authentication, and designing relational database schemas. Seeking entry-level full stack or backend developer role to deliver impactful, production-ready solutions.</div>
+
+        <hr class="r-divider">
+        <div class="r-section-title">Technical Skills</div>
+        <div style="font-size:.7rem;color:var(--dim);line-height:1.9;">
+          <span style="color:var(--accent2);">Languages:</span> Python, JavaScript (ES6+)<br>
+          <span style="color:var(--accent2);">Backend:</span> Django, DRF, RESTful API, JWT (SimpleJWT), APIView, CRUD<br>
+          <span style="color:var(--accent2);">Frontend:</span> React.js, React Router, Hooks, Context API, HTML5, CSS3, Tailwind CSS, Material UI, Axios<br>
+          <span style="color:var(--accent2);">Database:</span> SQLite, Django ORM, relational modeling, ForeignKey<br>
+          <span style="color:var(--accent2);">Tools:</span> Git, GitHub, Postman, VS Code, GitHub Copilot, JSON Server
+        </div>
+
+        <hr class="r-divider">
+        <div class="r-section-title">Internship Experience</div>
+        <div class="r-entry">
+          <div class="r-entry-h"><span class="r-co">Kadamba Technologies</span><span class="r-date">09/2024 – 11/2024 | Chennai</span></div>
+          <div class="r-role">Python Developer Intern</div>
+          <ul class="r-ul">
+            <li>Backend-to-database connections using Django and DRF with RESTful API design.</li>
+            <li>Debugging, unit testing, and code optimization for improved application performance.</li>
+            <li>Implemented CRUD operations with Django ORM and SQLite.</li>
+          </ul>
+        </div>
+        <div class="r-entry">
+          <div class="r-entry-h"><span class="r-co">J Clicksolutions</span><span class="r-date">04/2025 – 06/2025 | Nagercoil</span></div>
+          <div class="r-role">Frontend Developer Intern</div>
+          <ul class="r-ul">
+            <li>Responsive UIs using HTML5, CSS3, JavaScript, and React.js with component-based architecture.</li>
+            <li>SPA development with React Router, API integration via Axios, React Hooks, and Context API.</li>
+            <li>Agile collaboration — code reviews and iterative feature delivery.</li>
+          </ul>
+        </div>
+        <div class="r-entry">
+          <div class="r-entry-h"><span class="r-co">JCS Infotech</span><span class="r-date">09/2025 – 11/2025 | Nagercoil</span></div>
+          <div class="r-role">Python Full Stack Developer Intern</div>
+          <ul class="r-ul">
+            <li>Full stack apps — React.js SPA frontend + Django DRF backend modules.</li>
+            <li>RESTful API design with proper endpoint structure, error handling, and data flow.</li>
+            <li>Full SDLC: requirement analysis, development, testing, and deployment.</li>
+          </ul>
+        </div>
+
+        <hr class="r-divider">
+        <div class="r-section-title">Projects</div>
+        <div class="r-entry">
+          <div class="r-entry-h"><span class="r-co">Railway Management System</span><span class="r-date">Django + React.js | 02/2026 – Present</span></div>
+          <ul class="r-ul">
+            <li>SimpleJWT for stateless token-based authentication securing all REST endpoints.</li>
+            <li>DRF APIView — full CRUD for Stations, Trains, and Routes.</li>
+            <li>Django ORM with ForeignKey/related_name for complex relational schemas.</li>
+          </ul>
+        </div>
+        <div class="r-entry">
+          <div class="r-entry-h"><span class="r-co">Spotify Clone</span><span class="r-date">React.js + Tailwind CSS | Frontend</span></div>
+          <ul class="r-ul">
+            <li>Fully responsive music streaming UI with React Router client-side routing.</li>
+            <li>Context API + Hooks for state; Axios/Fetch for API integration.</li>
+            <li>CRUD for songs, playlists, likes — mobile and desktop compatible.</li>
+          </ul>
+        </div>
+
+        <hr class="r-divider">
+        <div class="r-section-title">Education</div>
+        <div class="r-entry">
+          <div class="r-entry-h"><span class="r-co">Bachelor of Engineering – Computer Science</span><span class="r-date">2022 – 2026</span></div>
+          <div style="color:var(--dim);font-size:.7rem;">Annai Vailankanni College of Engineering, Tamil Nadu &nbsp;|&nbsp; <span style="color:var(--accent);">CGPA: 8.0 / 10</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✅</span>
+  <span id="toastMsg">Message sent successfully!</span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">ABINESH.N</div>
+  <button class="ham" id="hamBtn" onclick="toggleNav()" aria-label="Menu">☰</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#skills" onclick="closeNav()">Skills</a></li>
+    <li><a href="#experience" onclick="closeNav()">Experience</a></li>
+    <li><a href="#projects" onclick="closeNav()">Projects</a></li>
+    <li><a href="#contact" onclick="closeNav()">Contact</a></li>
+  </ul>
+  <div class="nav-badge"><span class="ndot"></span> Open to Work</div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="eyebrow">Python Full Stack Developer</div>
+    <h1 class="hname">ABINESH<br><span class="ac">NAGENDRAN</span></h1>
+    <p class="hrole">Django · React.js · <span>REST API</span> · Full Stack</p>
+    <p class="hsum">Dedicated full stack engineer with 3 internships — building scalable Django backends, JWT-secured REST APIs, and dynamic React.js SPAs. Seeking an entry-level role to deliver impactful, production-ready solutions.</p>
+    <div class="hbtns">
+      <a href="#contact" class="btn btn-p">Hire Me →</a>
+      <button onclick="openModal()" class="btn btn-g">View Resume 📄</button>
+      <a href="#projects" class="btn btn-g">Projects</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="terminal">
+      <div class="tbar"><span class="td r"></span><span class="td y"></span><span class="td g"></span><span class="ttitle">abinesh.json</span></div>
+      <div class="tbody">
+        <span class="tb">{</span><br>
+        &nbsp;&nbsp;<span class="tc">// Developer profile</span><br>
+        &nbsp;&nbsp;<span class="tk">"name"</span>: <span class="ts">"Abinesh N"</span>,<br>
+        &nbsp;&nbsp;<span class="tk">"location"</span>: <span class="ts">"Chennai, Tamil Nadu"</span>,<br>
+        &nbsp;&nbsp;<span class="tk">"role"</span>: <span class="ts">"Python Full Stack Dev"</span>,<br>
+        &nbsp;&nbsp;<span class="tk">"stack"</span>: <span class="tb">[</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="ts">"Django"</span>, <span class="ts">"DRF"</span>, <span class="ts">"React.js"</span>,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="ts">"JWT"</span>, <span class="ts">"Python"</span>, <span class="ts">"SQLite"</span><br>
+        &nbsp;&nbsp;<span class="tb">]</span>,<br>
+        &nbsp;&nbsp;<span class="tk">"internships"</span>: <span class="tv">3</span>,<br>
+        &nbsp;&nbsp;<span class="tk">"cgpa"</span>: <span class="tv">8.0</span>,<br>
+        &nbsp;&nbsp;<span class="tk">"available"</span>: <span class="tv">true</span><br>
+        <span class="tb">}</span><span class="tcur"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="sitem reveal"><div class="snum">3</div><div class="slabel">Internships</div></div>
+  <div class="sitem reveal"><div class="snum">2</div><div class="slabel">Projects</div></div>
+  <div class="sitem reveal"><div class="snum">8.0</div><div class="slabel">CGPA</div></div>
+  <div class="sitem reveal"><div class="snum">2026</div><div class="slabel">Graduating</div></div>
+</div>
+
+<!-- SKILLS -->
+<div class="section" id="skills">
+  <div class="sh reveal"><span class="sn">01.</span><h2 class="st">Technical Skills</h2><div class="sl"></div></div>
+  <div class="skills-grid reveal">
+    <div class="sk-card"><div class="sk-l">Core Languages</div><div class="sk-t">Languages</div><div class="tags"><span class="tag">Python</span><span class="tag">JavaScript ES6+</span></div></div>
+    <div class="sk-card"><div class="sk-l">Server Side</div><div class="sk-t">Backend</div><div class="tags"><span class="tag">Django</span><span class="tag">DRF</span><span class="tag">REST API</span><span class="tag">JWT Auth</span><span class="tag">APIView</span><span class="tag">CRUD</span></div></div>
+    <div class="sk-card"><div class="sk-l">Client Side</div><div class="sk-t">Frontend</div><div class="tags"><span class="tag">React.js</span><span class="tag">React Router</span><span class="tag">React Hooks</span><span class="tag">Context API</span><span class="tag">Tailwind CSS</span><span class="tag">Material UI</span><span class="tag">Axios</span><span class="tag">HTML5/CSS3</span></div></div>
+    <div class="sk-card"><div class="sk-l">Data & Tools</div><div class="sk-t">Infra</div><div class="tags"><span class="tag">SQLite</span><span class="tag">Django ORM</span><span class="tag">Git/GitHub</span><span class="tag">Postman</span><span class="tag">VS Code</span><span class="tag">JSON Server</span></div></div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="section" id="experience">
+  <div class="sh reveal"><span class="sn">02.</span><h2 class="st">Internship Experience</h2><div class="sl"></div></div>
+  <div class="exp-list reveal">
+    <div class="exp-card">
+      <div class="exp-bar"></div>
+      <div>
+        <div class="exp-h"><span class="exp-co">Kadamba Technologies</span><span class="exp-dt">Sep 2024 – Nov 2024 · Chennai</span></div>
+        <div class="exp-role">Python Developer Intern</div>
+        <ul class="exp-pts">
+          <li>Built backend-to-database connections using Django and DRF with hands-on RESTful API design.</li>
+          <li>Improved application reliability through systematic debugging, unit testing, and code optimization.</li>
+          <li>Implemented CRUD operations and relational data models using Django ORM with SQLite.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-bar"></div>
+      <div>
+        <div class="exp-h"><span class="exp-co">J Clicksolutions</span><span class="exp-dt">Apr 2025 – Jun 2025 · Nagercoil</span></div>
+        <div class="exp-role">Frontend Developer Intern</div>
+        <ul class="exp-pts">
+          <li>Built responsive cross-browser UIs using HTML5, CSS3, JavaScript, and React.js with component-based architecture.</li>
+          <li>Developed SPAs with React Router; integrated REST APIs via Axios; managed state with React Hooks and Context API.</li>
+          <li>Agile collaboration — code reviews and iterative feature delivery.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-bar"></div>
+      <div>
+        <div class="exp-h"><span class="exp-co">JCS Infotech</span><span class="exp-dt">Sep 2025 – Nov 2025 · Nagercoil</span></div>
+        <div class="exp-role">Python Full Stack Developer Intern</div>
+        <ul class="exp-pts">
+          <li>Delivered full stack apps — React.js SPA frontend + Django DRF scalable backend.</li>
+          <li>Designed RESTful APIs with proper endpoint structure, request/response handling, and error management.</li>
+          <li>Applied full SDLC practices: requirement analysis, development, testing, and deployment.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="section" id="projects">
+  <div class="sh reveal"><span class="sn">03.</span><h2 class="st">Projects</h2><div class="sl"></div></div>
+  <div class="proj-grid reveal">
+    <div class="pj">
+      <div class="pj-top"><div class="pj-name">Railway Management System</div><span class="pj-arrow">↗</span></div>
+      <p class="pj-desc">Full stack platform with Django + React.js featuring JWT-secured endpoints, relational data modeling, and complete CRUD for Stations, Trains & Routes.</p>
+      <ul class="pj-hi">
+        <li>SimpleJWT for stateless token-based auth</li>
+        <li>DRF APIView — scalable REST endpoint design</li>
+        <li>Django ORM ForeignKey for relational schemas</li>
+      </ul>
+      <div class="tags"><span class="tag">Python</span><span class="tag">Django</span><span class="tag">DRF</span><span class="tag">React.js</span><span class="tag">SQLite</span><span class="tag">JWT</span><span class="tag">Git</span></div>
+    </div>
+    <div class="pj">
+      <div class="pj-top"><div class="pj-name">Spotify Clone</div><span class="pj-arrow">↗</span></div>
+      <p class="pj-desc">Fully responsive music streaming UI built with React.js and Tailwind CSS — playlists, song management, likes, and client-side routing across all screen sizes.</p>
+      <ul class="pj-hi">
+        <li>Context API + Hooks for global state management</li>
+        <li>Axios / Fetch API integration with JSON Server</li>
+        <li>CRUD for songs, playlists, and likes</li>
+      </ul>
+      <div class="tags"><span class="tag">React.js</span><span class="tag">Tailwind CSS</span><span class="tag">JS ES6+</span><span class="tag">React Router</span><span class="tag">Context API</span><span class="tag">Axios</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- EDUCATION -->
+<div class="section" id="education">
+  <div class="sh reveal"><span class="sn">04.</span><h2 class="st">Education</h2><div class="sl"></div></div>
+  <div class="edu-card reveal">
+    <div>
+      <div class="edu-deg">Bachelor of Engineering — Computer Science</div>
+      <div class="edu-sch">Annai Vailankanni College of Engineering, Tamil Nadu</div>
+      <div class="edu-mt">2022 – 2026</div>
+    </div>
+    <div>
+      <div class="edu-cgpa">8.0</div>
+      <div class="edu-clbl">CGPA / 10</div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT DUAL SECTION -->
+<div class="section" id="contact">
+  <div class="sh reveal"><span class="sn">05.</span><h2 class="st">Get In Touch</h2><div class="sl"></div></div>
+
+  <div class="contact-wrapper reveal">
+
+    <!-- RECRUITER PANE -->
+    <div class="contact-pane cp-recruiter">
+      <div class="cp-badge blue"><span class="dot"></span> For Recruiters & Companies</div>
+      <div class="cp-title">Hire Me or<br>Collaborate</div>
+      <p class="cp-sub">Looking for a full stack or backend developer? Send me a job opportunity, internship offer, or project collaboration request. I'll get back within 24 hours.</p>
+
+      <form class="cform" onsubmit="submitForm(event,'recruiter')">
+        <div class="form-row">
+          <div class="fgroup">
+            <label>Your Name *</label>
+            <input type="text" placeholder="Jane Smith" required>
+          </div>
+          <div class="fgroup">
+            <label>Company *</label>
+            <input type="text" placeholder="Acme Corp" required>
+          </div>
+        </div>
+        <div class="fgroup">
+          <label>Email *</label>
+          <input type="email" placeholder="jane@company.com" required>
+        </div>
+        <div class="fgroup">
+          <label>Opportunity Type</label>
+          <select>
+            <option>Full-time Role</option>
+            <option>Internship</option>
+            <option>Freelance Project</option>
+            <option>Contract</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="fgroup">
+          <label>Message *</label>
+          <textarea placeholder="Tell me about the role, tech stack, and what you're looking for..." required></textarea>
+        </div>
+        <div style="display:flex;gap:.7rem;flex-wrap:wrap;">
+          <button type="submit" class="btn btn-p">Send Message ✉️</button>
+          <button type="button" onclick="openModal()" class="btn btn-g">View Resume 📄</button>
+        </div>
+      </form>
+
+      <!-- Resume quick access -->
+      <div class="resume-quick">
+        <div class="rq-left">
+          <div class="rq-icon">📄</div>
+          <div>
+            <div class="rq-name">Abinesh_N_Resume.pdf</div>
+            <div class="rq-meta">Python Full Stack · 2 pages · Updated 2026</div>
+          </div>
+        </div>
+        <div class="rq-btns">
+          <button onclick="openModal()" class="btn btn-g" style="font-size:.6rem;padding:.4rem .9rem;">Preview</button>
+          <a href="mailto:abineshnvav@gmail.com?subject=Resume%20Request" class="btn btn-p" style="font-size:.6rem;padding:.4rem .9rem;">Request ↓</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- FRIENDS / STUDENTS PANE -->
+    <div class="contact-pane cp-friends">
+      <div class="cp-badge pink"><span class="dot"></span> For Students & Friends</div>
+      <div class="cp-title">Let's Learn<br>Together</div>
+      <p class="cp-sub">Need help with your project, Django doubt, React issue, or just want to connect? Drop a message! I'm always happy to help fellow students and developers.</p>
+
+      <form class="cform" onsubmit="submitForm(event,'friends')">
+        <div class="form-row">
+          <div class="fgroup">
+            <label>Your Name *</label>
+            <input type="text" placeholder="Rahul K" required>
+          </div>
+          <div class="fgroup">
+            <label>College / Institute</label>
+            <input type="text" placeholder="MIT, Chennai">
+          </div>
+        </div>
+        <div class="fgroup">
+          <label>Email *</label>
+          <input type="email" placeholder="rahul@gmail.com" required>
+        </div>
+        <div class="fgroup">
+          <label>What Do You Need Help With?</label>
+          <select>
+            <option>Project Help / Code Review</option>
+            <option>Django / Python Doubt</option>
+            <option>React.js Help</option>
+            <option>REST API / Backend</option>
+            <option>Career Advice</option>
+            <option>Just Want to Connect</option>
+          </select>
+        </div>
+        <div class="fgroup">
+          <label>Your Message *</label>
+          <textarea placeholder="Describe your project or what you're stuck on. I'll try my best to help!" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-pink">Send Message 🤝</button>
+      </form>
+
+      <!-- Quick links -->
+      <div style="margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--border);">
+        <div style="font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:.7rem;">Or reach me directly</div>
+        <div style="display:flex;flex-wrap:wrap;gap:.5rem;">
+          <a href="https://linkedin.com/in/abinesh-nagendran-294896243" target="_blank" class="btn btn-g" style="font-size:.62rem;padding:.4rem .9rem;">↗ LinkedIn</a>
+          <a href="https://github.com/Abineshnagendran" target="_blank" class="btn btn-g" style="font-size:.62rem;padding:.4rem .9rem;">↗ GitHub</a>
+          <a href="tel:+919345784490" class="btn btn-g" style="font-size:.62rem;padding:.4rem .9rem;">📞 Call</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <span>© 2026 Abinesh Nagendran</span>
+  <span>abineshnvav@gmail.com &nbsp;·&nbsp; +91 9345784490</span>
+  <span>Chennai, Tamil Nadu</span>
+</footer>
+
+<script>
+// Cursor
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+document.addEventListener('mousemove',e=>{
+  cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+  setTimeout(()=>{ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';},80);
+});
+
+// Mobile nav
+function toggleNav(){document.getElementById('navLinks').classList.toggle('open');}
+function closeNav(){document.getElementById('navLinks').classList.remove('open');}
+
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((en,i)=>{if(en.isIntersecting)setTimeout(()=>en.target.classList.add('visible'),i*90);});
+},{threshold:.07});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Modal
+function openModal(){document.getElementById('resumeModal').classList.add('open');document.body.style.overflow='hidden';}
+function closeModal(){document.getElementById('resumeModal').classList.remove('open');document.body.style.overflow='';}
+document.getElementById('resumeModal').addEventListener('click',e=>{if(e.target===document.getElementById('resumeModal'))closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+// Toast
+function showToast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toastMsg').textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+// Form submit — sends email via mailto
+function submitForm(e,type){
+  e.preventDefault();
+  const form=e.target;
+  const inputs=form.querySelectorAll('input,textarea,select');
+  let name='',email='',message='',extra='';
+  inputs.forEach(el=>{
+    if(el.type==='text'&&!name)name=el.value;
+    if(el.type==='email')email=el.value;
+    if(el.tagName==='TEXTAREA')message=el.value;
+    if(el.tagName==='SELECT')extra=el.value;
+  });
+
+  const subject = type==='recruiter'
+    ? `Job Opportunity from ${name}`
+    : `Student Help Request from ${name}`;
+  const body = `Name: ${name}\nEmail: ${email}\nType: ${extra}\n\nMessage:\n${message}`;
+  const mailtoLink = `mailto:abineshnvav@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+  window.location.href = mailtoLink;
+  showToast(type==='recruiter' ? '✅ Opening your mail client...' : '🤝 Opening your mail client...');
+  form.reset();
+}
+</script>
+</body>
+</html>
